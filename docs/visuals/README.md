@@ -73,3 +73,25 @@ one follows a §5 rule in code; read the rule before using it.
 | `frame/PipShot` | talking-head: the speaker in a corner box (card or circle), a globe, map or card behind | only for the words it illustrates; content text below the box |
 
 Cue every `at` from a word of the narration (`frameAtWord`, docs/shots/sfx/), never a typed frame number.
+
+## Shared library groups without a visual type entry
+
+Thirteen `src/shared/` groups have no file in the table above. Each has a
+capability spec at
+`openspec/changes/capture-shared-visual-abilities/specs/visual/<cap>/spec.md`:
+
+- `visual/audio` — music bed under the voice plus the bundled CC0 SFX pack
+- `visual/caption` — word-timed captions and kinetic type primitives
+- `visual/chart` — charts that stay true to scale
+- `visual/figures` — figures built from SVG shapes on a skeleton
+- `visual/fixtures` — demo fixtures for previewing shared components in isolation
+- `visual/frame` — frame-level building blocks: platform safe zones and stage/HUD pieces
+- `visual/fx` — finishing effects over the scene
+- `visual/marks` — hand-drawn marks drawn onto the subject
+- `visual/motion` — camera moves and motion primitives
+- `visual/nature` — illustrated world: sky, sea, land and weather
+- `visual/props` — drawn props and UI pieces for illustrated scenes
+- `visual/style` — the style layer: one art direction per video
+- `visual/three` — Three.js shot kit with deterministic camera rigs
+
+Note: `src/shared/map` is already covered by the `globe` and `satellite-map` entries above.

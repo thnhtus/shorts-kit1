@@ -22,7 +22,7 @@ from the absence of an error. Three silent-failure shapes that really happened:
 
 | Command | Does |
 | --- | --- |
-| `bun run new <id> --flow <X>` | scaffold `src/videos/<id>/` from `_template`, `narration.json` with the flow and its beats |
+| `bun run new <id> --flow <X> [--mode short\|promo\|long]` | scaffold `src/videos/<id>/` (`_template` or `_template-long`), `narration.json` with the flow and its beats |
 | `bun run dev <id>` | Remotion Studio on that video |
 | `bun run tts <id> [--force]` | synthesise the whole script → `public/audio/<id>/voice.mp3` + `src/videos/<id>/voice.json` |
 | `bun run from <file\|dir>... [--id] [--lang auto]` | recorded voice in one go: scaffold, ingest every clip, cut, storyboard stub, then what to ask the speaker |
@@ -75,15 +75,22 @@ No sentence is written before its claim has a `verified` record.
 ## 3. Scaffold
 
 ```bash
-bun run new <id> --flow <X>
+bun run new <id> --flow <X> [--mode long]
 ```
 
 | | |
 | --- | --- |
 | Produces | `src/videos/<id>/` (`entry.tsx`, scenes, `Cover.tsx`, `timing.ts`, `narration.json` with the flow's beats) |
-| Check | `flow` and `visual` in `narration.json` match the brief |
+| Check | `flow` and `visual` in `narration.json` match the brief; for long mode, set `channel` and chapter labels in `narration.json` (lint checks them) |
 
 Pick the id once; it is the folder, the `out/` folder and every file prefix (§13).
+
+`--mode long` (`video.json`) targets 10–20 minutes: `src/videos/_template-long/`
+wires a chapter HUD (`src/shared/chapters.ts`) into `ShortsTemplate`. Set `channel`
+and rename the auto-generated `chapter` labels in `narration.json` — a later scene
+inherits the chapter until the next label. `bun run lint` enforces these; the
+duration ceiling becomes `longMaxDurationSeconds` (1200 s). All other steps are the
+same, including the turn on the last beat (§1). See §2 in `docs/soul/01-voice-and-structure.md`.
 
 ## 4. Narration: `sk-narration`, then `sk-style`
 
@@ -103,7 +110,7 @@ bun run tts <id>
 | | |
 | --- | --- |
 | Produces | `public/audio/<id>/voice.mp3`, `src/videos/<id>/voice.json` |
-| Check | the log names the engine and voice you declared; duration ≤ 180 s; **listen to the whole file**; transcribe it and look for repeated words (loops); listen at every inserted pause for clipped syllables |
+| Check | the log names the engine and voice you declared; duration ≤ 180 s (short) / 1200 s (long); **listen to the whole file**; transcribe it and look for repeated words (loops); listen at every inserted pause for clipped syllables |
 | Rules | §4 |
 
 - Unchanged script and voice settings: no engine call. Use `--force` to re-read.
@@ -225,3 +232,19 @@ directly, cover set explicitly, pinned comment pasted at once.
 - A video that gets no views: read
   [`docs/lessons/for-you-distribution.md`](lessons/for-you-distribution.md) before
   touching the content.
+
+## Gates
+
+Each step has a gate: the step is done only when its output passes its check. A video moves to the next step only after the gate passes. (Compare the promo gates in [`docs/promo/README.md`](promo/README.md).)
+
+0. **Brief gate:** the brief states the angle, the question, the flow choice and the visual types; image licences checked.
+1. **Facts gate:** `bun run facts` is clean; every claim in the narration has a verified record.
+2/3. **Flow and visual types chosen:** flow chosen on purpose; visual types chosen with licences checked.
+4. **Scaffold gate:** `bun run new <id> --flow <X>` succeeds.
+5. **Narration gate:** `bun run lint <id>` has 0 errors; every warning was read; every line tied to a fact id.
+6. **TTS gate:** the whole voice file was listened to; no loops (§4).
+6b. **Art direction gate:** `style` set in `narration.json`; at most `maxStylesPerVideo` styles (§6).
+7. **Scenes gate:** stills rendered with the safe-zone overlay and looked (§7).
+8. **Render, normalize, encode gate:** loudness to target (§8); encode spec (§11).
+9. **Cover gate:** cover rendered at profile-grid size and checked.
+10. **Hand-off gate:** `caption.txt` and `pinned-comment.txt` written from the §11 templates.

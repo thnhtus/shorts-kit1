@@ -41,10 +41,10 @@ export type Shot = {
   angle?: string;
   /** Optional shot card from docs/shots/ (a named motion recipe), e.g. "crash-zoom-punch". */
   card?: string;
-  /** What the camera does, in plain words: "push in 1.0 to 1.1 on the boat", "fly from delta to Saigon". */
-  camera: string;
-  /** What is on screen: the world, the figure, what appears or changes during the shot. */
-  onScreen: string;
+  /** What the camera does, in plain words: "push in 1.0 to 1.1 on the boat", "fly from delta to Saigon". Absent until the shot is planned with it. */
+  camera?: string;
+  /** What is on screen: the world, the figure, what appears or changes during the shot. Absent until the shot is planned with it. */
+  onScreen?: string;
   /** On-frame text, data only (a number, a name), or null. */
   text?: string | null;
   /** A visual type id from docs/visuals/. */
@@ -165,7 +165,7 @@ export const syncStoryboard = (sb: Storyboard, lines: string[]): {sb: Storyboard
   lines.forEach((text, i) => {
     if (used.has(i)) return;
     const id = nextId();
-    shots.push({id, line: i, lineText: text, anchor: null, size: "TODO", camera: "TODO", onScreen: "TODO", text: null, transition: "cut", sfx: null, status: "planned"});
+    shots.push({id, line: i, lineText: text, anchor: null, text: null, transition: "cut", sfx: null, status: "planned"});
     changes.push({shot: id, kind: "added", detail: `new shot for line ${i} "${text}"`});
   });
   shots.sort((a, b) => a.line - b.line);
