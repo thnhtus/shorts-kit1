@@ -103,7 +103,10 @@ What does **not** change: facts before words (§9), the visual rules (§5–§7)
 turn at the end, one share line, the hold. `bun run new <id> --mode long --flow H`
 scaffolds `_template-long` with four auto-named chapters (Opening, Part n, Closing);
 rename them in `narration.json` — `bun run lint` only requires that `channel` is set
-and that at least one scene opens a chapter.
+and that at least one scene opens a chapter. The `Part n` labels are placeholders:
+`src/videos/_template-long/narration.json` is the same four slots already renamed
+(Opening / How it works / What it costs / Closing), so read it when you want to see
+what a named chapter looks like, and never treat "Part 1" as a finished name.
 
 ### The flow set: §2 is not one structure [craft]
 

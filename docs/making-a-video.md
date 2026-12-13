@@ -87,10 +87,12 @@ Pick the id once; it is the folder, the `out/` folder and every file prefix (§1
 
 `--mode long` (`video.json`) targets 10–20 minutes: `src/videos/_template-long/`
 wires a chapter HUD (`src/shared/chapters.ts`) into `ShortsTemplate`. Set `channel`
-and rename the auto-generated `chapter` labels in `narration.json` — a later scene
-inherits the chapter until the next label. `bun run lint` enforces these; the
-duration ceiling becomes `longMaxDurationSeconds` (1200 s). All other steps are the
-same, including the turn on the last beat (§1). See §2 in `docs/soul/01-voice-and-structure.md`.
+and rename the auto-generated `chapter` labels in `narration.json` — the template
+itself keeps a renamed example (Opening / How it works / What it costs / Closing).
+A later scene inherits the chapter until the next label. `bun run lint` enforces
+these; the duration ceiling becomes `longMaxDurationSeconds` (1200 s). All other
+steps are the same, including the turn on the last beat (§1). See §2 in
+`docs/soul/01-voice-and-structure.md`.
 
 ## 4. Narration: `sk-narration`, then `sk-style`
 
