@@ -4,35 +4,131 @@
     "claim": "Sunlight looks white, but it is made up of all the colours of the rainbow",
     "value": "white light = all colours",
     "status": "verified",
-    "sources": ["s-0001"],
+    "sources": [
+      "s-0001"
+    ],
     "checkedAt": "2026-11-05",
-    "usedIn": [{"video": "example", "scenes": ["hook", "problem"]}]
+    "usedIn": [
+      {
+        "video": "example",
+        "scenes": [
+          "hook",
+          "problem"
+        ]
+      }
+    ]
   },
   {
     "id": "f-0002",
     "claim": "Blue light travels in shorter waves than red light",
     "value": "blue wavelength < red wavelength",
     "status": "verified",
-    "sources": ["s-0001"],
+    "sources": [
+      "s-0001"
+    ],
     "checkedAt": "2026-11-05",
-    "usedIn": [{"video": "example", "scenes": ["layer1"]}]
+    "usedIn": [
+      {
+        "video": "example",
+        "scenes": [
+          "layer1"
+        ]
+      }
+    ]
   },
   {
     "id": "f-0003",
     "claim": "The gas molecules in the air scatter blue light in all directions more than the other colours, which is why the sky looks blue most of the time",
     "value": "blue is scattered most",
     "status": "verified",
-    "sources": ["s-0001"],
+    "sources": [
+      "s-0001"
+    ],
     "checkedAt": "2026-11-05",
-    "usedIn": [{"video": "example", "scenes": ["layer2", "hardest"]}]
+    "usedIn": [
+      {
+        "video": "example",
+        "scenes": [
+          "layer2",
+          "hardest"
+        ]
+      }
+    ]
   },
   {
     "id": "f-0004",
     "claim": "Near the horizon the sky looks lighter blue or white, because that light has passed through more air and its blue has been scattered many times in many directions",
     "value": "horizon sky paler than overhead",
     "status": "verified",
-    "sources": ["s-0001"],
+    "sources": [
+      "s-0001"
+    ],
     "checkedAt": "2026-11-05",
-    "usedIn": [{"video": "example", "scenes": ["payoff"]}]
+    "usedIn": [
+      {
+        "video": "example",
+        "scenes": [
+          "payoff"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f-0005",
+    "claim": "Zeigarnik (1927) reported that interrupted tasks were recalled about twice as well as completed ones",
+    "value": "IR/CR ≈ 1.9",
+    "status": "contested",
+    "sources": [
+      "s-0008"
+    ],
+    "caveat": "A 2025 meta-analysis of 38 studies found no memory advantage for unfinished tasks (ratio 0.99; d_z = 0.15). Only the tendency to resume them replicated.",
+    "evidence": "failed-replication",
+    "checkedAt": "2026-11-23"
+  },
+  {
+    "id": "f-0006",
+    "claim": "People resume an interrupted task in about two thirds of cases",
+    "value": "67% (weighted, 21 studies)",
+    "status": "verified",
+    "sources": [
+      "s-0008"
+    ],
+    "evidence": "meta-analysis",
+    "caveat": "Weighted resumption rate is indicative, not an absolute rate: the studies used different tasks and interruption methods",
+    "checkedAt": "2026-11-23"
+  },
+  {
+    "id": "f-0007",
+    "claim": "Forming an if-then plan for when, where and how to act raised goal attainment by d = 0.65 over holding a goal intention alone",
+    "value": "d = 0.65",
+    "status": "verified",
+    "sources": [
+      "s-0010"
+    ],
+    "evidence": "meta-analysis",
+    "checkedAt": "2026-11-23"
+  },
+  {
+    "id": "f-0008",
+    "claim": "Among people who said they intended to act, the median share who then did not act was 47%",
+    "value": "47%",
+    "status": "verified",
+    "sources": [
+      "s-0010"
+    ],
+    "evidence": "meta-analysis",
+    "checkedAt": "2026-11-23"
+  },
+  {
+    "id": "f-0009",
+    "claim": "In a diary study of 238 people on 26 project teams, progress in meaningful work was the single strongest driver of mood and motivation at work",
+    "value": "nearly 12,000 diaries; progress on 76% of best-mood days vs 13% of best-mood days with setbacks",
+    "status": "verified",
+    "sources": [
+      "s-0011"
+    ],
+    "evidence": "single-study",
+    "caveat": "End-of-day self-reports, correlational: the authors say causation is not established",
+    "checkedAt": "2026-11-23"
   }
 ]

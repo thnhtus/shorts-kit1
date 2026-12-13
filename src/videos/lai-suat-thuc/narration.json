@@ -1,0 +1,61 @@
+{
+  "id": "lai-suat-thuc",
+  "flow": "E",
+  "visual": ["text-as-image", "illustrated-scene"],
+  "language": "vi",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Ngọc Huyền",
+    "tempo": 1
+  },
+  "pause": {
+    "line": 0.5,
+    "scene": 0.9
+  },
+  "outroHold": 3,
+  "pronounce": {},
+  "spelling": {},
+  "scenes": [
+    {
+      "id": "hook",
+      "lines": [
+        {"text": "Gửi 100 triệu đồng vào ngân hàng, kỳ hạn 12 tháng, lãi 5,4 phần trăm một năm.", "fact": "f-0013"},
+        {"text": "Cuối năm, nhiều người tin rằng mình đã lời đúng 5,4 triệu.", "fact": "f-0013"}
+      ]
+    },
+    {
+      "id": "picture",
+      "lines": [
+        {"text": "Con số 5,4 phần trăm trên bảng lãi suất là lãi danh nghĩa.", "fact": "f-0016"},
+        {"text": "Nó chưa trừ phần giá cả tăng lên trong cùng năm đó.", "fact": "f-0016"}
+      ]
+    },
+    {
+      "id": "number",
+      "lines": [
+        {"text": "Năm 2025, giá tiêu dùng ở Việt Nam tăng 3,31 phần trăm.", "fact": "f-0014"},
+        {"text": "Một phần lớn số lãi đã bị chính khoản giá tăng đó ăn mất.", "fact": "f-0014"}
+      ]
+    },
+    {
+      "id": "gap",
+      "lines": [
+        {"text": "Lãi thực chỉ còn khoảng 2 phần trăm, tức là khoảng 2 triệu đồng sức mua.", "fact": "f-0017"},
+        {"text": "Từ 5,4 triệu lãi danh nghĩa, chỉ còn khoảng 2 triệu là phần thật sự tăng thêm.", "fact": "f-0017"}
+      ]
+    },
+    {
+      "id": "payoff",
+      "lines": [
+        {"text": "Lãi thực bằng lãi danh nghĩa trừ đi lạm phát kỳ vọng.", "fact": "f-0016"},
+        {"text": "Đó mới là con số cho biết tiền của bạn mua thêm được bao nhiêu hàng hóa.", "fact": "f-0016"}
+      ]
+    },
+    {
+      "id": "share",
+      "lines": [
+        {"text": "Gửi cho người đang tính lời bằng đúng con số trên bảng."}
+      ]
+    }
+  ]
+}

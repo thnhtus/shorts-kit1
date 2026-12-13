@@ -71,5 +71,32 @@
     "attribution": "unknown",
     "accessed": "2026-11-09",
     "note": "bun run beats: 124.293 BPM, first beat 0.153 s, 37% of kick onsets on the grid. Local only, out of git."
+  },
+  {
+    "id": "s-0008",
+    "title": "Interruption, recall and resumption: a meta-analysis of the Zeigarnik and Ovsiankina effects",
+    "url": "https://www.nature.com/articles/s41599-025-05000-w",
+    "publisher": "Humanities and Social Sciences Communications (Nature Portfolio)",
+    "licence": "CC BY 4.0",
+    "attribution": "Ghibellini, R. & Meier, B. (2025), Humanities and Social Sciences Communications 12",
+    "accessed": "2026-11-23"
+  },
+  {
+    "id": "s-0010",
+    "title": "Implementation intentions and goal achievement: a meta-analysis of effects and processes",
+    "url": "https://www.onsecondthought.me/8/TIP4_GollwitzerSheeran2016.pdf",
+    "publisher": "Advances in Experimental Social Psychology, Vol. 38 (Elsevier)",
+    "licence": "publisher-hosted chapter PDF; cited, not copied",
+    "attribution": "Gollwitzer, P. M. & Sheeran, P. (2006), DOI 10.1016/S0065-2601(06)38002-1",
+    "accessed": "2026-11-23"
+  },
+  {
+    "id": "s-0011",
+    "title": "The Power of Small Wins",
+    "url": "https://hbr.org/2011/05/the-power-of-small-wins",
+    "publisher": "Harvard Business Review",
+    "licence": "all rights reserved; cited, not copied",
+    "attribution": "Amabile, T. M. & Kramer, S. J., May 2011",
+    "accessed": "2026-11-23"
   }
 ]

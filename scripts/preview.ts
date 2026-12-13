@@ -311,10 +311,10 @@ const factIds = (n: Narration) => {
 
 /** video.json, read without exiting the server on a bad value: absent or invalid means a 9:16 short. */
 type Orientation = "portrait" | "landscape";
-const metaOf = (id: string): {format: Orientation; mode: "short" | "promo"} => {
+const metaOf = (id: string): {format: Orientation; mode: "short" | "promo" | "long"} => {
   const r = readJson<{format?: string; mode?: string}>(join(ROOT, "src", "videos", id, "video.json"));
   const format = r.value?.format === "landscape" ? "landscape" : "portrait";
-  const mode = r.value?.mode === "promo" ? "promo" : "short";
+  const mode = r.value?.mode === "promo" ? "promo" : r.value?.mode === "long" ? "long" : "short";
   return {format, mode};
 };
 const sizeOf = (id: string) => FORMATS[metaOf(id).format];
@@ -651,7 +651,16 @@ const status = () => {
     const st = stat(join(ROOT, "src", "videos", id));
     return {id, kind: s.kind, flow: s.flow, format: s.format, mode: s.mode, cuts: s.deliverables.filter((d) => !d.master).length, steps: s.steps, next: s.next, created: st ? st.birthtimeMs || st.ctimeMs : 0};
   });
-  return {root: ROOT, at: Date.now(), lan: LAN, videos};
+  return {root: ROOT, at: Date.now(), lan: LAN, videos, samples: samples()};
+};
+
+/** Sample clips in out/samples/ (style showcase, anim presets): not pipeline videos, just files to watch. */
+const samples = () => {
+  try {
+    return readdirSync(out("samples")).filter((f) => f.endsWith(".mp4")).sort().map((f) => fileInfo(out("samples", f))!).filter(Boolean);
+  } catch {
+    return [];
+  }
 };
 
 // ── safe file serving ─────────────────────────────────────────────────────

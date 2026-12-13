@@ -1,0 +1,93 @@
+{
+  "id": "long-mode-demo",
+  "flow": "H",
+  "style": "kit",
+  "visual": [
+    "text-as-image"
+  ],
+  "language": "vi",
+  "channel": "Shorts Lab VN",
+  "voice": {
+    "engine": "say",
+    "voice": "Linh",
+    "tempo": 1
+  },
+  "pause": {
+    "line": 0.4,
+    "scene": 0.7
+  },
+  "outroHold": 3,
+  "pronounce": {},
+  "spelling": {},
+  "scenes": [
+    {
+      "id": "hook",
+      "chapter": "Mở đầu",
+      "lines": [
+        {
+          "text": "Ánh sáng mặt trời trông có vẻ trắng, nhưng thực ra gồm đủ mọi màu cầu vồng.",
+          "fact": "f-0001"
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "chapter": "Bước sóng",
+      "lines": [
+        {
+          "text": "Ánh sáng xanh truyền theo bước sóng ngắn hơn ánh sáng đỏ.",
+          "fact": "f-0002"
+        }
+      ]
+    },
+    {
+      "id": "layer1",
+      "chapter": "Tán xạ",
+      "lines": [
+        {
+          "text": "Các phân tử khí trong không khí tán xạ ánh sáng xanh ra mọi hướng mạnh hơn các màu khác.",
+          "fact": "f-0003"
+        }
+      ]
+    },
+    {
+      "id": "layer2",
+      "chapter": "Đường chân trời",
+      "lines": [
+        {
+          "text": "Gần đường chân trời, bầu trời nhạt hơn vì ánh sáng đi qua lớp không khí dày hơn.",
+          "fact": "f-0004"
+        }
+      ]
+    },
+    {
+      "id": "hardest",
+      "chapter": "Tán xạ nhiều lần",
+      "lines": [
+        {
+          "text": "Ánh sáng xanh bị tán xạ nhiều lần theo nhiều hướng trước khi tới mắt ta.",
+          "fact": "f-0004"
+        }
+      ]
+    },
+    {
+      "id": "payoff",
+      "chapter": "Chốt lại",
+      "lines": [
+        {
+          "text": "Bầu trời xanh không phải vì không khí có màu xanh, mà vì ánh sáng xanh tán xạ mạnh hơn.",
+          "fact": "f-0003"
+        }
+      ]
+    },
+    {
+      "id": "share",
+      "chapter": "Chia sẻ",
+      "lines": [
+        {
+          "text": "Gửi video này cho người thắc mắc vì sao bầu trời lại xanh."
+        }
+      ]
+    }
+  ]
+}

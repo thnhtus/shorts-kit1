@@ -11,6 +11,7 @@
 import {existsSync, readdirSync, readFileSync, rmSync} from "node:fs";
 import {join} from "node:path";
 import type {Voice, VoiceLine, VoiceWord} from "../src/shared/timings";
+import {readMeta} from "./lib/format";
 import {ENGINES} from "./lib/engines";
 import type {Segment} from "./lib/engines/types";
 import {
@@ -219,10 +220,12 @@ const sbHint = storyboardHint(id, lines.map((l) => l.display));
 if (sbHint) console.log(sbHint);
 
 const T = loadThresholds();
+const isLong = readMeta(id).mode === "long";
+const lengthCeiling = isLong ? (T.longMaxDurationSeconds as number) : (T.maxDurationSeconds as number);
 const seconds = voice.duration + n.outroHold;
 console.log("");
-if (seconds > T.maxDurationSeconds) {
-  console.log(`✖ LENGTH ${seconds.toFixed(1)} s with the outro hold is over the ${T.maxDurationSeconds} s platform ceiling: it will not be a Short (§8).`);
+if (seconds > lengthCeiling) {
+  console.log(`✖ LENGTH ${seconds.toFixed(1)} s with the outro hold is over the ${lengthCeiling} s ${isLong ? "long-form cap" : "platform ceiling (Short format)"} (§8).`);
 } else {
-  console.log(`  length ${seconds.toFixed(1)} s with the ${n.outroHold} s outro hold (ceiling ${T.maxDurationSeconds} s)`);
+  console.log(`  length ${seconds.toFixed(1)} s with the ${n.outroHold} s outro hold (ceiling ${lengthCeiling} s)`);
 }

@@ -85,6 +85,26 @@ Every flow shares a skeleton:
   viewer needs a beat to hit share. A loader that silently defaulted it to 0 once
   shipped four videos that cut the instant the voice stopped; nothing reported it.
 
+### Mode `long`: chapters, not a short played slower [default]
+
+`video.json` `mode` picks the frame: `"short"` (default), `"promo"` (`sk-promo`),
+`"long"` (10–20 minutes). A long video is not a short stretched: the skeleton above
+sits **inside a chapter**, and the chapters carry the length.
+
+| Short | Long |
+| --- | --- |
+| one question, one payoff | 3–6 chapters; each asks and answers its own question, and the last one still negates what the viewer believed when it started (§1) |
+| no on-screen position | a chapter HUD: `channel` in `narration.json` names it, and a scene that opens a chapter declares `"chapter"` — later scenes inherit it until the next declaration (`deriveChapters` in `src/shared/chapters.ts`) |
+| 60–90 s | up to `longMaxDurationSeconds` (1200 s), as a split-guard |
+| a fact every ~2.5 s | at least one every `longModeFactEverySeconds` |
+| the hook keeps the viewer | every chapter opening re-hooks: a chapter boundary is where a viewer leaves |
+
+What does **not** change: facts before words (§9), the visual rules (§5–§7), the
+turn at the end, one share line, the hold. `bun run new <id> --mode long --flow H`
+scaffolds `_template-long` with four auto-named chapters (Opening, Part n, Closing);
+rename them in `narration.json` — `bun run lint` only requires that `channel` is set
+and that at least one scene opens a chapter.
+
 ### The flow set: §2 is not one structure [craft]
 
 The source channel's first six videos were all `hook → 3 reasons → twist → share`,
@@ -148,7 +168,9 @@ Density and length are **[measured]** defaults; reading-time minimums are **[cra
 - **No frame stands still while the voice is talking** (§12).
 - **Length: 60–90 s is the target** (`targetDurationSeconds`); the platform ceiling
   is 180 s (`maxDurationSeconds`). Do not cut sentences in half to force 60 s; cut
-  surplus information first.
+  surplus information first. A `mode: "long"` video targets 10–20 minutes and uses
+  `longMaxDurationSeconds` as a split-guard instead; its fact and scene beat relax
+  too (`longModeFactEverySeconds`, `longModeSceneSpokenSeconds`).
 - **What must be READ gets time, and that time is declared as a number.** "One
   fact per 2.5 s" is right for overlays and wrong for things to read: a real
   photo, a before/after pair, a two-point timeline, a table. A security-camera

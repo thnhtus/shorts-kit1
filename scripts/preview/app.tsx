@@ -41,7 +41,7 @@ const useClipboard = () => {
 // ── types (mirror scripts/preview.ts) ──────────────────────────────────────
 type Status = "done" | "todo" | "warn" | "fail" | "unknown";
 type Format = "portrait" | "landscape";
-type Mode = "short" | "promo";
+type Mode = "short" | "promo" | "long";
 type Deliverable = {name: string; file: NonNullable<FileInfo>; master: boolean; seconds: number | null; format: Format; label: string};
 type PromoInfo = {
   bpm: number | null;
@@ -56,7 +56,7 @@ type FileInfo = {path: string; size: number; mtime: number} | null;
 type VideoRow =
   | {id: string; kind: "video"; flow: string | null; format?: Format; mode?: Mode; cuts?: number; steps: Step[]; next: Next; created?: number}
   | {id: string; kind: "gallery"; label: string; command: string};
-type StatusResponse = {root: string; at: number; lan: boolean; videos: VideoRow[]};
+type StatusResponse = {root: string; at: number; lan: boolean; videos: VideoRow[]; samples?: NonNullable<FileInfo>[]};
 type Lint = {at: number; code: number; timedOut: boolean; errors: number | null; warnings: number | null; output: string; ms: number};
 type VideoState = {
   id: string;
@@ -323,6 +323,7 @@ const Home = () => {
                     <span className="flex min-w-0 items-center gap-2">
                       <span className="truncate font-semibold">{v.id}</span>
                       {v.mode === "promo" && <Badge size="sm" tone="accent">promo</Badge>}
+                      {v.mode === "long" && <Badge size="sm" tone="accent">long</Badge>}
                       <Badge size="sm" tone={g === "ready" ? "success" : g === "attention" ? "warning" : "neutral"}>{g === "ready" ? "ready" : g === "attention" ? "check" : "in progress"}</Badge>
                     </span>
                     <span className="flex min-w-0 items-center gap-2">
@@ -348,6 +349,7 @@ const Home = () => {
                 {v.id}
                 {v.flow && <Badge size="sm" variant="outline">flow {v.flow}</Badge>}
                 {v.mode === "promo" && <Badge size="sm" tone="accent">promo</Badge>}
+                {v.mode === "long" && <Badge size="sm" tone="accent">long</Badge>}
                 {v.format === "landscape" && <Badge size="sm" variant="outline">16:9</Badge>}
                 {!!v.cuts && <Badge size="sm" variant="outline">{v.cuts} cut{v.cuts > 1 ? "s" : ""}</Badge>}
                 {v.created ? <span className="text-xs font-normal text-muted-foreground">{new Date(v.created).toLocaleDateString()}</span> : null}
@@ -372,6 +374,18 @@ const Home = () => {
             <Command cmd={v.command} />
           </Card>
         ))}
+        {f === "all" && !needle && !!data?.samples?.length && (
+          <Card title={<span className="flex items-center gap-2">samples<Badge size="sm" tone="accent">out/samples</Badge></span>}>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {data.samples.map((s) => (
+                <figure key={s.path} className="grid gap-1">
+                  <video src={fileUrl(s)} controls playsInline loop muted preload="metadata" className="aspect-[9/16] w-full rounded-lg bg-black" />
+                  <figcaption className="truncate font-mono text-xs text-muted-foreground">{s.path.split("/").pop()}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </Card>
+        )}
       </div>
     </Shell>
   );

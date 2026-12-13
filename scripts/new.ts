@@ -54,7 +54,7 @@ const visuals = () =>
 const id = process.argv.slice(2).find((a, i, all) => !a.startsWith("-") && !/^--(flow|visual|style|voice|format|mode)$/.test(all[i - 1] ?? ""));
 const flowArg = flag("flow");
 const list = flows();
-const usage = `usage: bun run new <id> --flow <${list.map((f) => f.letter).join("|")}> [--visual ${visuals().join(",")}] [--style <id>] [--format portrait|landscape] [--mode short|promo] | <id> --voice none [--style <id>] [--format ..] [--scenes a,b,c]`;
+const usage = `usage: bun run new <id> --flow <${list.map((f) => f.letter).join("|")}> [--visual ${visuals().join(",")}] [--style <id>] [--format portrait|landscape] [--mode short|promo|long] | <id> --voice none [--style <id>] [--format ..] [--scenes a,b,c]`;
 
 if (!id) die(usage);
 if (!ID_RE.test(id!)) die(`id "${id}" must be lowercase kebab-case (e.g. why-sky-blue): it becomes the folder and every file prefix (§13)`);
@@ -88,7 +88,7 @@ const flow = list.find((f) => f.letter === (flowArg as string).toUpperCase()) ??
 const formatArg = flag("format") ?? "portrait";
 const modeArg = flag("mode") ?? "short";
 if (formatArg !== "portrait" && formatArg !== "landscape") die(`--format must be portrait or landscape, got "${formatArg}"`);
-if (modeArg !== "short" && modeArg !== "promo") die(`--mode must be short or promo, got "${modeArg}"`);
+if (modeArg !== "short" && modeArg !== "promo" && modeArg !== "long") die(`--mode must be short, promo or long, got "${modeArg}"`);
 const dir = videoDir(id!);
 if (existsSync(dir)) die(`src/videos/${id}/ already exists`);
 
@@ -106,10 +106,23 @@ const styleArg = flag("style");
 const styles = () => readdirSync(p("docs/styles")).filter((f) => f.endsWith(".md") && f !== "README.md").map((f) => f.replace(/\.md$/, ""));
 if (typeof styleArg === "string" && !styles().includes(styleArg)) die(`unknown style "${styleArg}". Have: ${styles().join(", ")}`);
 
-const tpl = p("src/videos/_template");
+/** Long mode (§2): opening, then parts of two beats, then closing — renamed per video in narration.json. */
+const autoChapters = (ids: string[]) => {
+  const label = new Map<string, string>();
+  if (!ids.length) return label;
+  label.set(ids[0], "Opening");
+  let part = 0;
+  for (let i = 1; i < ids.length - 1; i += 2) label.set(ids[i], `Part ${++part}`);
+  if (ids.length > 1) label.set(ids[ids.length - 1], "Closing");
+  return label;
+};
+
+const long = modeArg === "long";
+const tpl = p(`src/videos/${long ? "_template-long" : "_template"}`);
 const defaults = JSON.parse(readFileSync(join(tpl, "narration.json"), "utf8")) as Narration;
 cpSync(tpl, dir, {recursive: true});
 
+const chapters = long ? autoChapters(sceneIds) : new Map<string, string>();
 const filmed = visual.includes("talking-head");
 // --voice recorded: a voice-only recording drives an ordinary video (no footage on screen)
 const recorded = filmed || flag("voice") === "recorded";
@@ -122,7 +135,12 @@ const narration: Narration = {
   // A filmed video's voice is the footage; lines come from `bun run cut` (§5j).
   ...(recorded ? {voice: {engine: "recorded", source: ""}} : {}),
   ...(filmed ? {face: {top: 0, bottom: 0}} : {}),
-  scenes: sceneIds.map((s) => ({id: s, lines: [{text: `TODO write the ${s} line.`, fact: ""}]})),
+  ...(long ? {channel: id!} : {}),
+  scenes: sceneIds.map((s) => ({
+    id: s,
+    ...(long ? {chapter: chapters.get(s)} : {}),
+    lines: [{text: `TODO write the ${s} line.`, fact: ""}],
+  })),
 };
 await Bun.write(join(dir, "video.json"), `${JSON.stringify({format: formatArg, mode: modeArg}, null, 2)}\n`);
 await Bun.write(join(dir, "narration.json"), `${JSON.stringify(narration, null, 2)}\n`);
@@ -135,5 +153,6 @@ await writeVoice(join(dir, "voice.json"), estimateVoice(narration));
 console.log(`+ src/videos/${id}/  ${formatArg} ${modeArg}, flow ${flow.letter} (${flow.slug}), scenes: ${sceneIds.join(", ")}`);
 if (!visual.length) console.log('  ! "visual" is empty: decide the visual types at the brief (docs/visuals/) and fill it in');
 if (recorded) console.log(`  recorded voice${filmed ? ", footage on screen" : ", voice only"} (§5j). Next: \`bun run ingest ${id} <file>\`, review cuts.json, \`bun run cut ${id}\`, then facts and \`bun run lint ${id}\`.`);
+else if (long) console.log(`  voice.json is an ESTIMATE (0.33 s/word). Rename chapter labels and set channel in narration.json; then facts, narration, \`bun run lint ${id}\`, \`bun run tts ${id}\`.`);
 else console.log(`  voice.json is an ESTIMATE (0.33 s/word). Next: facts, narration, \`bun run lint ${id}\`, then \`bun run tts ${id}\`.`);
 console.log(`  Studio: bun run dev ${id}`);

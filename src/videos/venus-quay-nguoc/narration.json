@@ -1,0 +1,62 @@
+{
+  "id": "venus-quay-nguoc",
+  "flow": "E",
+  "visual": ["text-as-image", "globe"],
+  "language": "vi",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Ngọc Huyền",
+    "tempo": 1
+  },
+  "pause": {
+    "line": 0.5,
+    "scene": 0.9
+  },
+  "outroHold": 3,
+  "pronounce": {},
+  "spelling": {},
+  "scenes": [
+    {
+      "id": "hook",
+      "lines": [
+        {"text": "Trên sao Kim, Mặt Trời mọc ở hướng tây.", "fact": "f-0005"},
+        {"text": "Không phải vì nó đi lệch đường, mà vì cả hành tinh này quay ngược chiều với hầu hết mọi hành tinh khác.", "fact": "f-0005"}
+      ]
+    },
+    {
+      "id": "picture",
+      "lines": [
+        {"text": "Lời giải thường được kể là một vụ va chạm khổng lồ với thiên thạch, thời kỳ hình thành.", "fact": "f-0009"},
+        {"text": "Nhưng đó chỉ là một giả thuyết, vì không cần va chạm nào vẫn có thể đến cùng một trạng thái.", "fact": "f-0009"}
+      ]
+    },
+    {
+      "id": "number",
+      "lines": [
+        {"text": "Năm 1962, ra-đa của phòng thí nghiệm JPL xuyên qua mây và đo được một ngày sao Kim dài 243 ngày Trái Đất.", "fact": "f-0007"},
+        {"text": "Trong khi một năm của nó chỉ 225 ngày, nên ngày dài hơn cả năm.", "fact": "f-0006"},
+        {"text": "Mặt Trời đứng trên chân trời suốt 117 ngày Trái Đất.", "fact": "f-0011"}
+      ]
+    },
+    {
+      "id": "gap",
+      "lines": [
+        {"text": "Thủy triều và ma sát giữa lõi với lớp phủ có thể làm tự quay chậm dần, rồi dừng, rồi đảo chiều.", "fact": "f-0010"}
+      ]
+    },
+    {
+      "id": "payoff",
+      "lines": [
+        {"text": "Mặt Trời đốt nóng khí quyển, khối khí dịch chuyển và tạo ra lực xoay ngược.", "fact": "f-0012"},
+        {"text": "Mây sao Kim vòng quanh hành tinh chỉ mất khoảng 4 ngày, cùng chiều quay chậm đó.", "fact": "f-0008"},
+        {"text": "Để lật một hành tinh, không cần thiên thạch nào cả.", "fact": "f-0010"}
+      ]
+    },
+    {
+      "id": "share",
+      "lines": [
+        {"text": "Gửi cho người vẫn tin sao Kim bị thiên thạch đập lật."}
+      ]
+    }
+  ]
+}

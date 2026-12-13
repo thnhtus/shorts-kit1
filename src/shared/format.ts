@@ -13,7 +13,7 @@ import {SOUL} from "./soul";
 
 export type Orientation = "portrait" | "landscape";
 /** `short`: voice-led, SOUL rules. `promo`: picture- and music-led, docs/promo rules. */
-export type Mode = "short" | "promo";
+export type Mode = "short" | "promo" | "long";
 export type VideoMeta = {format: Orientation; mode: Mode};
 
 export const FORMATS: Record<Orientation, {w: number; h: number}> = {

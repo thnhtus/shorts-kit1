@@ -14,6 +14,7 @@ import {ENGINES} from "./lib/engines";
 import {loadLedger, type Fact, type Source} from "./lib/facts";
 import {cutsHash, FOOTAGE_ENGINE, keptText, loadCuts, loadFootage, loadTranscript, removedSet, SUSPECT_KEEP_MAX, suspectKept} from "./lib/footage";
 import {flatLines, loadNarration, voiceHash, type Narration} from "./lib/narration";
+import {readMeta} from "./lib/format";
 import {isVoiceless, p, videoArg, videoDir} from "./lib/paths";
 import {lintPromo} from "./lint-promo";
 import {checkStoryboard, loadStoryboard, styleIds} from "./lib/storyboard";
@@ -23,6 +24,8 @@ import {applyMap, phraseRe, sentences, wordCount, words} from "./lib/text";
 const id = videoArg("bun run lint <id>");
 if (isVoiceless(id)) process.exit(lintPromo(id));
 const T = loadThresholds();
+const isLong = readMeta(id).mode === "long";
+const lengthCeiling = isLong ? (T.longMaxDurationSeconds as number) : (T.maxDurationSeconds as number);
 const dir = videoDir(id);
 const rawNarration = JSON.parse(readFileSync(join(dir, "narration.json"), "utf8")) as Partial<Narration>;
 const n = loadNarration(id);
@@ -68,6 +71,7 @@ for (const s of scenes) {
   seen.add(s.id);
   if (!s.lines?.length) err(`scene "${s.id}" has no lines`);
   if (s.hold !== undefined && !(s.hold >= 0)) err(`scene "${s.id}" hold must be seconds ≥ 0`);
+  if (isLong && s.chapter !== undefined && !s.chapter.trim()) err(`scene "${s.id}" chapter must not be empty`);
   if (s.style) {
     if (styleIdsList.length && !styleIdsList.includes(s.style)) err(`scene "${s.id}" style "${s.style}" is not in docs/styles/`);
     sceneStyleSeen.add(s.style);
@@ -77,8 +81,14 @@ for (const s of scenes) {
     else if (/\bTODO\b/.test(l.text)) err(`scene "${s.id}" line ${i + 1} is still a TODO`);
   });
 }
-if (scenes.length && scenes[0].id !== "hook") warn(`first scene is "${scenes[0].id}", not "hook" (§2)`);
-if (scenes.length && scenes[scenes.length - 1].id !== "share") warn(`last scene is "${scenes[scenes.length - 1].id}", not "share": end on the turn, then a share line (§1)`);
+if (isLong) {
+  if (!n.channel?.trim()) err('long mode requires a non-empty "channel" for the chapter HUD');
+  if (!scenes.some((s) => s.chapter?.trim())) err('long mode requires at least one scene with a "chapter" label');
+  else if (!scenes[0].chapter?.trim()) warn('long mode starts before its first chapter label; the HUD is hidden until a chapter begins');
+} else {
+  if (scenes.length && scenes[0].id !== "hook") warn(`first scene is "${scenes[0].id}", not "hook" (§2)`);
+  if (scenes.length && scenes[scenes.length - 1].id !== "share") warn(`last scene is "${scenes[scenes.length - 1].id}", not "share": end on the turn, then a share line (§1)`);
+}
 
 const lines = flatLines(n);
 const sceneText = (sid: string) => n.scenes.find((s) => s.id === sid)?.lines.map((l) => l.text).join(" ") ?? "";
@@ -246,12 +256,14 @@ else {
     if (leaked) err(`spelling "${key}" still appears in the generated captions (scene "${leaked.scene}")`);
   }
   for (const s of voice.scenes) {
-    if (s.end - s.start > T.longSceneSpokenSeconds) warn(`scene "${s.id}" speaks for ${(s.end - s.start).toFixed(0)} s: move ledger detail to the frame${ref("longSceneSpokenSeconds")}`);
+    const sceneCap = isLong ? T.longModeSceneSpokenSeconds : T.longSceneSpokenSeconds;
+    if (s.end - s.start > sceneCap) warn(`scene "${s.id}" speaks for ${(s.end - s.start).toFixed(0)} s: move ledger detail to the frame${ref(isLong ? "longModeSceneSpokenSeconds" : "longSceneSpokenSeconds")}`);
   }
   const factSentences = lines.filter((l) => l.scene !== "share" && n.scenes.find((s) => s.id === l.scene)?.lines[l.index]?.fact).reduce((k, l) => k + sentences(l.text).length, 0);
   if (factSentences && !voice.estimated) {
     const per = voice.duration / factSentences;
-    if (per > T.factEverySeconds * 1.5) warn(`one fact-bearing sentence every ${per.toFixed(1)} s (target about ${T.factEverySeconds} s)${ref("factEverySeconds")}`);
+    const factTarget = isLong ? T.longModeFactEverySeconds : T.factEverySeconds;
+    if (per > factTarget * 1.5) warn(`one fact-bearing sentence every ${per.toFixed(1)} s (target about ${factTarget} s)${ref(isLong ? "longModeFactEverySeconds" : "factEverySeconds")}`);
   }
 }
 
@@ -453,14 +465,18 @@ console.log("");
 if (voice && !voice.estimated) {
   const seconds = voice.duration + n.outroHold;
   const [lo, hi] = T.targetDurationSeconds as [number, number];
-  if (seconds > T.maxDurationSeconds) {
-    console.log(`✖ LENGTH ${seconds.toFixed(1)} s is over the ${T.maxDurationSeconds} s platform ceiling: it will not be a Short${ref("maxDurationSeconds")}`);
+  if (seconds > lengthCeiling) {
+    console.log(
+      isLong
+        ? `✖ LENGTH ${seconds.toFixed(1)} s is over the ${lengthCeiling} s long-form cap: split it into two videos${ref("longMaxDurationSeconds")}`
+        : `✖ LENGTH ${seconds.toFixed(1)} s is over the ${lengthCeiling} s platform ceiling: it will not be a Short${ref("maxDurationSeconds")}`,
+    );
     errors.push("length");
   } else {
-    console.log(`  length ${seconds.toFixed(1)} s with the outro hold (ceiling ${T.maxDurationSeconds} s; pacing target ${lo}–${hi} s${seconds < lo || seconds > hi ? ", outside it: soft" : ""})`);
+    console.log(`  length ${seconds.toFixed(1)} s with the outro hold (ceiling ${lengthCeiling} s; pacing target ${lo}–${hi} s${seconds < lo || seconds > hi ? ", outside it: soft" : ""})`);
   }
 } else {
   const est = lines.reduce((k, l) => k + wordCount(l.text), 0) / 2.7;
-  console.log(`  length unknown before TTS (≈${est.toFixed(0)} s at 2.7 words/s; ceiling ${T.maxDurationSeconds} s)`);
+  console.log(`  length unknown before TTS (≈${est.toFixed(0)} s at 2.7 words/s; ceiling ${lengthCeiling} s)`);
 }
 process.exit(errors.length ? 1 : 0);

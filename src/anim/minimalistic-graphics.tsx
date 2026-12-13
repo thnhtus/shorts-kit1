@@ -4,7 +4,7 @@
  * Source: vendor/claude-animation-skills/skills/minimalistic-graphics/template.html (MIT).
  */
 import {AbsoluteFill, useCurrentFrame} from "remotion";
-import {bool, num, strs, type Preset, type Spec} from "./index";
+import {bool, num, str, strs, type Preset, type Spec} from "./index";
 import {backOut, easeNone, powIn, powOut} from "./interp";
 import {at, inOut, type Tw} from "./tween";
 import {FPS, H, W} from "../shared/theme";
@@ -16,19 +16,23 @@ export const minimalisticGraphics: Preset = {
   id: "minimalistic-graphics",
   label: "Minimal steps",
   blurb: "Black-and-white line art: a dot hops up the steps and lands the line.",
-  defaults: {lines: ["every step feels small.", "until you look back."], steps: 5, light: false},
-  seconds: (spec) => payoff(num(spec, "steps", 5)) + 1.6,
+  defaults: {lines: ["every step feels small.", "until you look back."], steps: 5, light: false, speed: 1, bounce: 0, ring: true, sparks: true, accent: ""},
+  seconds: (spec) => payoff(num(spec, "steps", 5)) / num(spec, "speed", 1) + 1.6,
   check: (spec) => {
     const n = spec.steps;
     if (typeof n !== "number" || !Number.isInteger(n) || n < 3 || n > 7) throw new Error('spec: "steps" must be a whole number from 3 to 7');
     if (!Array.isArray(spec.lines) || spec.lines.length < 1 || spec.lines.length > 2) throw new Error('spec: "lines" takes 1 or 2 short lines of text');
+    const speed = spec.speed;
+    if (typeof speed === "number" && speed <= 0) throw new Error('spec: "speed" must be a positive number');
+    const bounce = spec.bounce;
+    if (typeof bounce === "number" && (bounce < 0 || bounce > 1)) throw new Error('spec: "bounce" must be between 0 and 1');
   },
   Component: Clip,
 };
 
 const R = 31, LX = 137, RX = 853, SPARKS = 22;
 
-function timeline(n: number) {
+function timeline(n: number, speed: number, bounce: number) {
   const BW = Math.min(116, ((RX - LX) / n) * 0.77);
   const pitch = (RX - LX - BW) / (n - 1);
   const BX = [...Array(n)].map((_, k) => LX + BW / 2 + k * pitch);
@@ -51,20 +55,27 @@ function timeline(n: number) {
     squash(th + 0.1, 0.1, 1, 1, powIn(2));
     tw.push({p: "y", at: th, d: 0.15, to: peak, e: powOut(3)}, {p: "y", at: th + 0.15, d: 0.15, to: y1, e: powIn(3)});
     squash(th + 0.3, 0.05, 1.22, 0.74);
-    squash(th + 0.35, 0.18, 1, 1, backOut(3));
+    squash(th + 0.35, 0.18, 1, 1, k === n - 1 ? backOut(3 + bounce * 4) : backOut(3));
   }
-  return {BW, BX, TOP, tw};
+  const scale = 1 / speed;
+  return {BW, BX, TOP, tw: tw.map((t) => ({...t, at: t.at * scale, d: t.d * scale}))};
 }
 
 function Clip({spec}: {spec: Spec}) {
   const t = useCurrentFrame() / FPS;
   const n = num(spec, "steps", 5);
   const light = bool(spec, "light", false);
+  const speed = num(spec, "speed", 1);
+  const bounce = num(spec, "bounce", 0);
+  const ring = bool(spec, "ring", true);
+  const sparks = bool(spec, "sparks", true);
+  const accent = str(spec, "accent").toLowerCase();
   const lines = strs(spec, "lines");
   const fg = light ? "#111" : "#f4f4f4";
   const soft = light ? "#555" : "#bdbdbd";
-  const {BW, BX, TOP, tw} = timeline(n);
-  const OX = BX[n - 1], OY = TOP[n - 1] - R, TP = payoff(n);
+  const dotC = accent || fg;
+  const {BW, BX, TOP, tw} = timeline(n, speed, bounce);
+  const OX = BX[n - 1], OY = TOP[n - 1] - R, TP = payoff(n) / speed;
 
   const bx = at(t, "x", tw, BX[0]), by = at(t, "y", tw, TOP[0] - R);
   const s = at(t, "s", tw, 0), sx = s * at(t, "sx", tw, 1), sy = s * at(t, "sy", tw, 1);
@@ -83,7 +94,7 @@ function Clip({spec}: {spec: Spec}) {
   return (
     <AbsoluteFill style={{background: light ? "#fff" : "#000"}}>
       <div style={{position: "absolute", left: 100, width: 880, top: 236, textAlign: "center", font: "400 44px/1.2 Inter, sans-serif", color: fg, letterSpacing: "-0.005em"}}>{caption}</div>
-      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: "absolute", inset: 0}}>
+      <svg role="img" aria-label={caption} width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: "absolute", inset: 0}}>
         <defs>
           <mask id="mg-om" maskUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}>
             <circle cx={OX} cy={OY} r={140} fill="none" stroke="#fff" strokeWidth={14} strokeDasharray={880} strokeDashoffset={om} transform={`rotate(-90 ${OX} ${OY})`} />
@@ -95,9 +106,9 @@ function Clip({spec}: {spec: Spec}) {
         <g fill="none" stroke={fg} strokeWidth={2.6} opacity={barsOp}>
           {BX.map((x, i) => <rect key={i} x={x - BW / 2} y={at(t, `b${i}`, tw, 1960)} width={BW} height={1700} />)}
         </g>
-        {late && <circle cx={OX} cy={OY} r={140} fill="none" stroke={fg} strokeWidth={2} strokeDasharray="5 9" mask="url(#mg-om)" transform={`rotate(${rot} ${OX} ${OY})`} />}
-        {late && <ellipse cx={OX} cy={OY} rx={220} ry={46} fill="none" stroke={soft} strokeWidth={2} mask="url(#mg-em)" />}
-        {[...Array(SPARKS)].map((_, i) => {
+        {late && ring && <circle cx={OX} cy={OY} r={140} fill="none" stroke={dotC} strokeWidth={2} strokeDasharray="5 9" mask="url(#mg-om)" transform={`rotate(${rot} ${OX} ${OY})`} />}
+        {late && ring && <ellipse cx={OX} cy={OY} rx={220} ry={46} fill="none" stroke={soft} strokeWidth={2} mask="url(#mg-em)" />}
+        {sparks && [...Array(SPARKS)].map((_, i) => {
           if (t < TP + 0.05) return null;
           const a = (i / SPARKS) * Math.PI * 2 + (i % 2) * 0.12, d = 190 + (i % 4) * 34;
           const e = k(TP + 0.05, 0.5, powOut(3));
@@ -106,7 +117,9 @@ function Clip({spec}: {spec: Spec}) {
         })}
         {late ? pulse(TP, 0.6, 4.2, OX, OY) : pulse(0.2, 0.5, 3.2, BX[0], TOP[0] - R)}
         {/* scale origin = bottom of the ball */}
-        <circle cx={0} cy={0} r={R} fill={fg} transform={`translate(${bx} ${by + R}) scale(${sx} ${sy}) translate(0 ${-R})`} />
+        <g transform={`translate(${bx} ${by + R}) scale(${sx} ${sy})`}>
+          <circle cx={0} cy={-R} r={R} fill={dotC} />
+        </g>
       </svg>
     </AbsoluteFill>
   );

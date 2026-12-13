@@ -1,0 +1,26 @@
+{
+  "id": "_template-long",
+  "flow": "H",
+  "style": "kit",
+  "visual": [],
+  "language": "en",
+  "channel": "_template-long",
+  "voice": {
+    "engine": "say",
+    "voice": "Samantha",
+    "tempo": 1
+  },
+  "pause": {"line": 0.5, "scene": 0.9},
+  "outroHold": 3,
+  "pronounce": {},
+  "spelling": {},
+  "scenes": [
+    {"id": "hook", "chapter": "Opening", "lines": [{"text": "TODO write the hook line.", "fact": ""}]},
+    {"id": "problem", "lines": [{"text": "TODO write the problem line.", "fact": ""}]},
+    {"id": "layer1", "chapter": "How it works", "lines": [{"text": "TODO write the first layer.", "fact": ""}]},
+    {"id": "layer2", "lines": [{"text": "TODO write the second layer.", "fact": ""}]},
+    {"id": "hardest", "chapter": "What it costs", "lines": [{"text": "TODO write the hardest part.", "fact": ""}]},
+    {"id": "payoff", "chapter": "Closing", "lines": [{"text": "TODO write the payoff line.", "fact": ""}]},
+    {"id": "share", "lines": [{"text": "TODO write the closing line.", "fact": ""}]}
+  ]
+}

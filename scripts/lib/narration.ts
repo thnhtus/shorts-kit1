@@ -14,7 +14,14 @@ export type NarrationLine = {
   /** Footage only: `false` marks a line that asserts nothing checkable (an opinion, a greeting). */
   claim?: boolean;
 };
-export type NarrationScene = {id: string; hold?: number; style?: string; lines: NarrationLine[]};
+export type NarrationScene = {
+  id: string;
+  hold?: number;
+  style?: string;
+  /** Long mode (§2): the chapter this scene opens. Later scenes inherit it until the next declaration. */
+  chapter?: string;
+  lines: NarrationLine[];
+};
 export type NarrationVoice = {
   engine: string;
   voice?: string;
@@ -35,6 +42,8 @@ export type Narration = {
   outroHold: number;
   pronounce?: Record<string, string>;
   spelling?: Record<string, string>;
+  /** Long mode (§2): the channel name the chapter HUD shows. */
+  channel?: string;
   scenes: NarrationScene[];
 };
 

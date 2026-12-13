@@ -65,7 +65,7 @@ timestamps.
 | --- | --- | --- |
 | Pacing | ~90 s | **soft**: past it the edit starts to drag; break it if the content earns it |
 | Music | the bed file's length | **hard** for a play-once bed: past it you hear the loop seam mid-sentence, unfixable in the mix |
-| **Platform** | **180 s** (`maxDurationSeconds`) | **hardest**: a YouTube upload over 3 minutes is not a Short |
+| **Platform** | **180 s** (`maxDurationSeconds`) | **hardest**: a YouTube upload over 3 minutes is not a Short. A `mode: "long"` video (`video.json`) escapes this: its sanity cap is `longMaxDurationSeconds` (1200 s) — same pipeline, but the ceiling is a split-into-two guard, not a platform rule |
 
 A 195.5 s video was published as a regular video because of the third ceiling. The
 music ceiling had been checked carefully; the platform one never was, because the old

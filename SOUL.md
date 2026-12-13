@@ -91,7 +91,7 @@ the runbook keeps the **commands**; the rules stay in the §.
    flow A; ask what shape the fact has first. Write the reason in the brief.
 3. **Choose the visual types** (`docs/visuals/`). Flow is how you tell it; visual
    type is how it reaches the screen; the two are independent. Check licences now.
-4. **Scaffold:** `bun run new <id> --flow <X>`.
+4. **Scaffold:** `bun run new <id> --flow <X>` (`--mode long` for a 10–20 min video: chapters and a HUD, §2).
 5. **Write the narration** in `src/videos/<id>/narration.json`, every line tied to
    a fact id. Do a style pass (§3b) and a tension pass (§3c) by reading it.
    `bun run lint <id>` before spending a TTS call.
@@ -161,7 +161,8 @@ and ears.
       facts already made funny or sharp, never on a sentence or a death toll ([`docs/shots/sfx/`](docs/shots/sfx/README.md))
 - [ ] Music fades evenly to 0 and the last 3–4 s are a silent hold
 - [ ] Master ≈ −13 LUFS, no clipping; voice-over-music spread above the floor (§8)
-- [ ] Total length ≤ 180 s, and ≤ the music file for a play-once bed (§8)
+- [ ] Total length ≤ 180 s (`maxDurationSeconds`; `longMaxDurationSeconds` in `mode: "long"`), and ≤ the music file for a play-once bed (§8)
+- [ ] Long mode only: `channel` set, every chapter labelled in `narration.json`, and each chapter opening re-hooks instead of continuing (§2)
 
 **Hand-off**
 - [ ] The cover is its own composition, text inside the 1:1.29 crop, readable at

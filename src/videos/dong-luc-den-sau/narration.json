@@ -1,0 +1,180 @@
+{
+  "id": "dong-luc-den-sau",
+  "flow": "H",
+  "style": "kit",
+  "visual": ["text-as-image", "illustrated-scene"],
+  "language": "vi",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Ngọc Huyền",
+    "tempo": 1
+  },
+  "pause": {
+    "line": 0.5,
+    "scene": 0.9
+  },
+  "outroHold": 3,
+  "pronounce": {},
+  "spelling": {},
+  "scenes": [
+    {
+      "id": "hook",
+      "lines": [
+        {
+          "text": "Bạn đã bao giờ quyết tâm làm một việc, rồi ba tuần sau vẫn chưa bắt đầu?",
+          "fact": "",
+          "claim": false
+        },
+        {
+          "text": "Trong các nghiên cứu gộp lại, 47 phần trăm người nói sẽ làm rồi không làm.",
+          "fact": "f-0008"
+        },
+        {
+          "text": "Con số đó không đo ý chí, mà đo khoảng cách giữa một ý định và một hành động.",
+          "fact": "",
+          "claim": false
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "lines": [
+        {
+          "text": "Chúng ta vẫn gọi khoảng cách đó là thiếu động lực, và cách xử lý quen thuộc là ngồi chờ.",
+          "fact": "",
+          "claim": false
+        },
+        {
+          "text": "Chờ có hứng, chờ có lửa, chờ một buổi sáng thấy mình khác đi.",
+          "fact": "",
+          "claim": false
+        },
+        {
+          "text": "Nhưng thứ tự đó bị đặt ngược, vì động lực không phải nhiên liệu để khởi động.",
+          "fact": "",
+          "claim": false
+        },
+        {
+          "text": "Nó là thứ được trả về sau khi bạn đã nhích, và ba mảnh bằng chứng dưới đây cho thấy đúng chiều đó.",
+          "fact": "",
+          "claim": false
+        }
+      ]
+    },
+    {
+      "id": "layer1",
+      "lines": [
+        {
+          "text": "Mảnh thứ nhất nói về chỗ đặt quyết định.",
+          "fact": "",
+          "claim": false
+        },
+        {
+          "text": "Một bản tổng hợp 94 thử nghiệm, hơn tám nghìn người, so hai nhóm với nhau.",
+          "fact": "f-0007"
+        },
+        {
+          "text": "Nhóm chỉ có ý định đạt mục tiêu thấp hơn hẳn nhóm có thêm kế hoạch dạng nếu gặp thì làm.",
+          "fact": "f-0007"
+        },
+        {
+          "text": "Mức chênh là 0,65 độ lệch chuẩn, cỡ trung bình đến lớn.",
+          "fact": "f-0007"
+        },
+        {
+          "text": "Kế hoạch đó chỉ cần điền ba chỗ trống, khi nào, ở đâu, và làm gì.",
+          "fact": "f-0007"
+        },
+        {
+          "text": "Bảy giờ tối, ở bàn làm việc, mở đúng một tài liệu ra.",
+          "fact": "",
+          "claim": false
+        },
+        {
+          "text": "Thế là quyết định đã được đặt trước, lúc bạn còn đủ tỉnh táo để chọn.",
+          "fact": "",
+          "claim": false
+        }
+      ]
+    },
+    {
+      "id": "layer2",
+      "lines": [
+        {
+          "text": "Mảnh thứ hai nói về chỗ đặt phần thưởng.",
+          "fact": "",
+          "claim": false
+        },
+        {
+          "text": "Một nhóm nghiên cứu theo dõi 238 người trong 26 nhóm, gần 12.000 nhật ký cuối ngày.",
+          "fact": "f-0009"
+        },
+        {
+          "text": "Ngày có tâm trạng tốt nhất, 76 phần trăm có một bước tiến, còn ngày tệ nhất thì 67 phần trăm có một bước lùi.",
+          "fact": "f-0009"
+        },
+        {
+          "text": "Tác giả gọi đó là nguyên lý tiến bộ, thứ nuôi động lực là thấy mình đang đi chứ không phải sắp tới đích.",
+          "fact": "f-0009"
+        }
+      ]
+    },
+    {
+      "id": "hardest",
+      "lines": [
+        {
+          "text": "Mảnh thứ ba nói về thứ tự kéo người ta quay lại.",
+          "fact": "",
+          "claim": false
+        },
+        {
+          "text": "Gộp 21 nghiên cứu, khoảng 67 phần trăm số lần bị ngắt, người ta quay lại làm tiếp.",
+          "fact": "f-0006"
+        },
+        {
+          "text": "Riêng chuyện nhớ việc dở dang dai hơn việc đã xong thì không tái lập được.",
+          "fact": "f-0005"
+        },
+        {
+          "text": "Bản tổng hợp 2025 trên 38 nghiên cứu tìm ra mức chênh gần bằng không, nên chỗ dựa không phải trí nhớ.",
+          "fact": "f-0005"
+        },
+        {
+          "text": "Chỗ dựa là phản xạ quay lại, nên đừng dừng ở một chỗ sạch sẽ, hãy dừng giữa một câu.",
+          "fact": "",
+          "claim": false
+        }
+      ]
+    },
+    {
+      "id": "payoff",
+      "lines": [
+        {
+          "text": "Động lực không phải điều kiện để bắt đầu.",
+          "fact": "",
+          "claim": false
+        },
+        {
+          "text": "Nó là thứ xuất hiện sau một bước đủ nhỏ để bạn thấy mình đã đi, và đủ dở để bạn muốn quay lại.",
+          "fact": "",
+          "claim": false
+        },
+        {
+          "text": "Nên câu cần đổi không phải câu chờ có lửa, mà là câu đặt một bước rõ chỗ, rõ giờ, rồi để nó dở.",
+          "fact": "",
+          "claim": false
+        }
+      ]
+    },
+    {
+      "id": "share",
+      "lines": [
+        {
+          "text": "Gửi cho người đang chờ có hứng mới bắt đầu.",
+          "fact": "",
+          "claim": false
+        }
+      ]
+    }
+  ]
+}

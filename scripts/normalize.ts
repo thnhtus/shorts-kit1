@@ -15,7 +15,8 @@ const T = loadThresholds();
 // a promo with a voice-over is mixed like a short (§8); only a film with no voice gets the promo targets
 const promo = isVoiceless(id);
 const I = (promo ? T.promoLoudnessLUFS : T.loudnessLUFS) as number;
-const TP = (promo ? T.promoTruePeakMaxDb : T.truePeakMaxDb) as number;
+// AAC can overshoot by 0.2–0.6 dB after encode (§8); aim 0.5 dB under the upload ceiling for voice too, or encode fails the true-peak check
+const TP = promo ? (T.promoTruePeakMaxDb as number) : ((Math.min(T.truePeakMaxDb as number, T.uploadTruePeakMaxDb as number) - 0.5) as number);
 const LRA = 11;
 const rate = String(T.audioSampleRate ?? 48000);
 const src = join(outDir(id), `${id}.mp4`);

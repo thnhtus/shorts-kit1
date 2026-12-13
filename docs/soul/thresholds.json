@@ -9,6 +9,21 @@
     "rule": "§8",
     "why": "hard platform ceiling: a YouTube upload over 3 minutes is not a Short (a 195.5 s video was published as a regular video)"
   },
+  "longModeFactEverySeconds": {
+    "value": 10,
+    "rule": "§3 (long)",
+    "why": "a 10 to 20 minute explainer carries one information beat every ~10 s, not every 2.5 s; the short cadence would force 240 facts into one video"
+  },
+  "longModeSceneSpokenSeconds": {
+    "value": 45,
+    "rule": "§7c (long)",
+    "why": "long-form scenes can run longer than 20 s when a chapter needs it, but past ~45 s the frame must change or the viewer is listening to a still"
+  },
+  "longMaxDurationSeconds": {
+    "value": 1200,
+    "rule": "§8 (long)",
+    "why": "mode long (video.json) is a 10 to 20 minute explainer on YouTube, not a Short; past 20 minutes it is two films. Sanity cap, not a platform limit"
+  },
   "targetDurationSeconds": {
     "value": [60, 90],
     "rule": "§3",

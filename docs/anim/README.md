@@ -34,7 +34,8 @@ bun run anim /tmp/g.json
 | `map-route` | Map route | white 3D city, route draws, pin drops, ETA card | `destination`, `minutes`, `distance`, `unit`, `places[]`, `accent`, `seed` |
 | `breakdown` | Breakdown | phone explodes layer by layer with callouts | `title`, `subtitle`, `labels[6]` `{name, note}`, `time`, `date`, `accent` |
 | `dan-koe` | Dan Koe tree | black-and-white branching tree, tips light up | `lines[]`, `depth`, `seed`, `light` |
-| `minimalistic-graphics` | Minimal steps | a dot hops up the steps and lands the line | `lines[]`, `steps`, `light` |
+| `minimalistic-graphics` | Minimal steps | a dot hops up the steps and lands the line | `lines[]`, `steps` (3–7), `light`, `speed` (>0, 1 = default), `bounce` (0–1, last hop overshoot), `ring` (bool), `sparks` (bool), `accent` (hex) |
+| `minimalistic-stick` | Stick climb | a stick figure climbs the steps, limbs swinging on each hop | `lines[]`, `steps` (3–7), `light`, `speed` (>0, 1 = default), `bounce` (0–1, last hop overshoot), `ring` (bool), `sparks` (bool), `accent` (hex) |
 | `kurzgesagt` | Kurzgesagt planets | flat-vector planets to scale between Earth and Moon | `lines[]`, `tag` |
 | `low-poly` | Low poly | PS1-style dog waits at a train platform | `lines[]`, `sign`, `prev`, `next`, `snow` |
 | `minecraft` | Minecraft | a voxel cottage builds itself, then lights up | `lines[]` |

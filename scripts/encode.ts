@@ -10,7 +10,7 @@
  */
 import {existsSync, openSync, readSync, closeSync, statSync} from "node:fs";
 import {join} from "node:path";
-import {sizeOf} from "./lib/format";
+import {readMeta, sizeOf} from "./lib/format";
 import {die, isVoiceless, outDir, videoArg} from "./lib/paths";
 import {decodePcm, ffprobeJson, loudness, must} from "./lib/proc";
 import {loadThresholds} from "./lib/thresholds";
@@ -112,6 +112,8 @@ for (const [name, got, ok] of checks) {
   if (!ok) failed++;
 }
 const promo = isVoiceless(id);
+const long = readMeta(id).mode === "long";
+const lengthCeiling = long ? (T.longMaxDurationSeconds as number) : (T.maxDurationSeconds as number);
 const I = (promo ? T.promoLoudnessLUFS : T.loudnessLUFS) as number;
 const loudOk = Math.abs(lu.I - I) <= 1;
 console.log(`  ${loudOk ? "ok " : "!  "} ${"loudness".padEnd(16)} ${lu.I.toFixed(1)} LUFS (target ${I})`);
@@ -126,12 +128,12 @@ if (!promo) {
 }
 
 console.log("");
-if (!promo && seconds > T.maxDurationSeconds) {
-  console.log(`✖ LENGTH ${seconds.toFixed(1)} s is over the ${T.maxDurationSeconds} s platform ceiling: this is not a Short (§8).`);
+if (!promo && seconds > lengthCeiling) {
+  console.log(`✖ LENGTH ${seconds.toFixed(1)} s is over the ${lengthCeiling} s ${long ? "long-form cap: split it into two videos" : "platform ceiling: this is not a Short (§8)"}.`);
   failed++;
 } else if (promo) {
   const over = seconds > T.promoMaxDurationSeconds;
   console.log(`  ${over ? "!  " : ""}length ${seconds.toFixed(1)} s (promo advice ${T.promoMaxDurationSeconds} s${over ? ": over it, is this two films?" : ""})`);
-} else console.log(`  length ${seconds.toFixed(1)} s (ceiling ${T.maxDurationSeconds} s)`);
+} else console.log(`  length ${seconds.toFixed(1)} s (ceiling ${lengthCeiling} s)`);
 if (failed) die(`${failed} upload check(s) failed`);
 console.log("  Upload file ready. Watch it end to end before hand-off.");

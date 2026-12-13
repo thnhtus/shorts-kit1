@@ -7,6 +7,8 @@ import {clamp} from "../motion/anim";
 import {getStyle, StyleBackdrop, type Style} from "../style";
 import type {Palette} from "../theme";
 import {sceneTimings, wordsInScene, type SceneWord, type Voice} from "../timings";
+import {deriveChapters, chapterAt, type ChapterInput} from "../chapters";
+import {ChapterHud} from "./ChapterHud";
 import {SafeZones} from "./SafeZones";
 import {Watermark} from "./Watermark";
 
@@ -64,7 +66,17 @@ export const ShortsTemplate: React.FC<{
   sfx?: readonly SfxCue[];
   /** Drawn under every scene. Defaults to the shared Backdrop; pass null for none. */
   background?: React.ReactNode;
-}> = ({voice, fps, outroHold, scenes, palette, style = "kit", safe = false, captions = true, watermark, music, sfx, background}) => {
+  /**
+   * Chapter HUD for a long-form video (§2, mode "long"). Pass the narration
+   * scenes and the channel name; each scene that opens a chapter names it.
+   * Omit it and the frame is exactly the short frame.
+   */
+  chapters?: {
+    channel: string;
+    scenes: ChapterInput["scenes"];
+    diagram?: (chapter: number) => React.ReactNode;
+  };
+}> = ({voice, fps, outroHold, scenes, palette, style = "kit", safe = false, captions = true, watermark, music, sfx, background, chapters}) => {
   const resolved = typeof style === "string" ? getStyle(style) : style;
   // kit + an explicit palette keeps an old video exactly as it was
   const videoStyle = !resolved.look && palette ? {...resolved, palette} : resolved;
@@ -74,6 +86,9 @@ export const ShortsTemplate: React.FC<{
       throw new Error(`Scene "${t.id}" is in voice.json but has no component in scenes.tsx.`);
     }
   }
+  const slots = chapters ? deriveChapters({scenes: chapters.scenes}, voice, fps, outroHold) : [];
+  const frame = useCurrentFrame();
+  const at = chapterAt(slots, frame);
   return (
     <AbsoluteFill style={{backgroundColor: videoStyle.palette.bg}}>
       {background === undefined ? <StyleBackdrop style={videoStyle} /> : background}
@@ -92,6 +107,7 @@ export const ShortsTemplate: React.FC<{
         );
       })}
       {captions ? <Captions voice={voice} palette={videoStyle.palette} skin={videoStyle.caption} /> : null}
+      {chapters && slots.length ? <ChapterHud channel={chapters.channel} chapters={slots} chapter={at.index} chapterProgress={at.progress} changedAt={at.changedAt} accent={videoStyle.palette.accent} diagram={chapters.diagram} /> : null}
       {watermark ? <Watermark text={watermark} palette={videoStyle.palette} /> : null}
       {safe ? <SafeZones /> : null}
     </AbsoluteFill>

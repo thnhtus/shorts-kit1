@@ -11,8 +11,11 @@ export const readMeta = (id: string): VideoMeta => {
   const format = raw.format ?? DEFAULT_META.format;
   const mode = raw.mode ?? DEFAULT_META.mode;
   if (!(format in FORMATS)) die(`src/videos/${id}/video.json: format "${format}" must be portrait or landscape`);
-  if (mode !== "short" && mode !== "promo") die(`src/videos/${id}/video.json: mode "${mode}" must be short or promo`);
+  if (mode !== "short" && mode !== "promo" && mode !== "long") die(`src/videos/${id}/video.json: mode "${mode}" must be short, promo or long`);
   return {format: format as Orientation, mode: mode as Mode};
 };
 
 export const sizeOf = (id: string) => FORMATS[readMeta(id).format];
+
+/** The length ceiling key in thresholds.json: a short is capped at 180 s (§8), a long video at its own 20-minute sanity cap. */
+export const ceilingKey = (id: string) => (readMeta(id).mode === "long" ? "longMaxDurationSeconds" : "maxDurationSeconds");

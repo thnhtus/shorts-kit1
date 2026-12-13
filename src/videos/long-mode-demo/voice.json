@@ -1,0 +1,802 @@
+{
+  "hash": "3b0d3c7abd128a0f",
+  "engine": "say:Linh",
+  "duration": 38.873,
+  "audio": "audio/long-mode-demo/voice.mp3",
+  "words": [
+    {
+      "text": "Ánh",
+      "start": 0,
+      "end": 0.239,
+      "line": 0
+    },
+    {
+      "text": "sáng",
+      "start": 0.26,
+      "end": 0.546,
+      "line": 0
+    },
+    {
+      "text": "mặt",
+      "start": 0.571,
+      "end": 0.81,
+      "line": 0
+    },
+    {
+      "text": "trời",
+      "start": 0.831,
+      "end": 1.118,
+      "line": 0
+    },
+    {
+      "text": "trông",
+      "start": 1.143,
+      "end": 1.477,
+      "line": 0
+    },
+    {
+      "text": "có",
+      "start": 1.506,
+      "end": 1.698,
+      "line": 0
+    },
+    {
+      "text": "vẻ",
+      "start": 1.714,
+      "end": 1.905,
+      "line": 0
+    },
+    {
+      "text": "trắng",
+      "start": 1.922,
+      "end": 2.352,
+      "line": 0,
+      "brk": "clause"
+    },
+    {
+      "text": "nhưng",
+      "start": 2.389,
+      "end": 2.724,
+      "line": 0
+    },
+    {
+      "text": "thực",
+      "start": 2.753,
+      "end": 3.04,
+      "line": 0
+    },
+    {
+      "text": "ra",
+      "start": 3.065,
+      "end": 3.256,
+      "line": 0
+    },
+    {
+      "text": "gồm",
+      "start": 3.272,
+      "end": 3.511,
+      "line": 0
+    },
+    {
+      "text": "đủ",
+      "start": 3.532,
+      "end": 3.723,
+      "line": 0
+    },
+    {
+      "text": "mọi",
+      "start": 3.74,
+      "end": 3.979,
+      "line": 0
+    },
+    {
+      "text": "màu",
+      "start": 4,
+      "end": 4.239,
+      "line": 0
+    },
+    {
+      "text": "cầu",
+      "start": 4.259,
+      "end": 4.498,
+      "line": 0
+    },
+    {
+      "text": "vồng",
+      "start": 4.519,
+      "end": 4.997,
+      "line": 0,
+      "brk": "sentence"
+    },
+    {
+      "text": "Ánh",
+      "start": 5.739,
+      "end": 5.956,
+      "line": 1
+    },
+    {
+      "text": "sáng",
+      "start": 5.975,
+      "end": 6.235,
+      "line": 1
+    },
+    {
+      "text": "xanh",
+      "start": 6.258,
+      "end": 6.519,
+      "line": 1
+    },
+    {
+      "text": "truyền",
+      "start": 6.542,
+      "end": 6.889,
+      "line": 1
+    },
+    {
+      "text": "theo",
+      "start": 6.919,
+      "end": 7.18,
+      "line": 1
+    },
+    {
+      "text": "bước",
+      "start": 7.203,
+      "end": 7.464,
+      "line": 1
+    },
+    {
+      "text": "sóng",
+      "start": 7.486,
+      "end": 7.747,
+      "line": 1
+    },
+    {
+      "text": "ngắn",
+      "start": 7.77,
+      "end": 8.03,
+      "line": 1
+    },
+    {
+      "text": "hơn",
+      "start": 8.053,
+      "end": 8.27,
+      "line": 1
+    },
+    {
+      "text": "ánh",
+      "start": 8.289,
+      "end": 8.506,
+      "line": 1
+    },
+    {
+      "text": "sáng",
+      "start": 8.525,
+      "end": 8.786,
+      "line": 1
+    },
+    {
+      "text": "đỏ",
+      "start": 8.809,
+      "end": 9.156,
+      "line": 1,
+      "brk": "sentence"
+    },
+    {
+      "text": "Các",
+      "start": 9.887,
+      "end": 10.123,
+      "line": 2
+    },
+    {
+      "text": "phân",
+      "start": 10.144,
+      "end": 10.428,
+      "line": 2
+    },
+    {
+      "text": "tử",
+      "start": 10.453,
+      "end": 10.643,
+      "line": 2
+    },
+    {
+      "text": "khí",
+      "start": 10.659,
+      "end": 10.896,
+      "line": 2
+    },
+    {
+      "text": "trong",
+      "start": 10.917,
+      "end": 11.248,
+      "line": 2
+    },
+    {
+      "text": "không",
+      "start": 11.277,
+      "end": 11.609,
+      "line": 2
+    },
+    {
+      "text": "khí",
+      "start": 11.638,
+      "end": 11.874,
+      "line": 2
+    },
+    {
+      "text": "tán",
+      "start": 11.895,
+      "end": 12.132,
+      "line": 2
+    },
+    {
+      "text": "xạ",
+      "start": 12.153,
+      "end": 12.342,
+      "line": 2
+    },
+    {
+      "text": "ánh",
+      "start": 12.359,
+      "end": 12.595,
+      "line": 2
+    },
+    {
+      "text": "sáng",
+      "start": 12.616,
+      "end": 12.9,
+      "line": 2
+    },
+    {
+      "text": "xanh",
+      "start": 12.925,
+      "end": 13.209,
+      "line": 2
+    },
+    {
+      "text": "ra",
+      "start": 13.234,
+      "end": 13.423,
+      "line": 2
+    },
+    {
+      "text": "mọi",
+      "start": 13.44,
+      "end": 13.677,
+      "line": 2
+    },
+    {
+      "text": "hướng",
+      "start": 13.697,
+      "end": 14.029,
+      "line": 2
+    },
+    {
+      "text": "mạnh",
+      "start": 14.058,
+      "end": 14.342,
+      "line": 2
+    },
+    {
+      "text": "hơn",
+      "start": 14.367,
+      "end": 14.604,
+      "line": 2
+    },
+    {
+      "text": "các",
+      "start": 14.624,
+      "end": 14.861,
+      "line": 2
+    },
+    {
+      "text": "màu",
+      "start": 14.882,
+      "end": 15.119,
+      "line": 2
+    },
+    {
+      "text": "khác",
+      "start": 15.139,
+      "end": 15.613,
+      "line": 2,
+      "brk": "sentence"
+    },
+    {
+      "text": "Gần",
+      "start": 16.354,
+      "end": 16.603,
+      "line": 3
+    },
+    {
+      "text": "đường",
+      "start": 16.625,
+      "end": 16.973,
+      "line": 3
+    },
+    {
+      "text": "chân",
+      "start": 17.003,
+      "end": 17.301,
+      "line": 3
+    },
+    {
+      "text": "trời",
+      "start": 17.327,
+      "end": 17.725,
+      "line": 3,
+      "brk": "clause"
+    },
+    {
+      "text": "bầu",
+      "start": 17.76,
+      "end": 18.008,
+      "line": 3
+    },
+    {
+      "text": "trời",
+      "start": 18.03,
+      "end": 18.328,
+      "line": 3
+    },
+    {
+      "text": "nhạt",
+      "start": 18.354,
+      "end": 18.653,
+      "line": 3
+    },
+    {
+      "text": "hơn",
+      "start": 18.679,
+      "end": 18.927,
+      "line": 3
+    },
+    {
+      "text": "vì",
+      "start": 18.949,
+      "end": 19.148,
+      "line": 3
+    },
+    {
+      "text": "ánh",
+      "start": 19.165,
+      "end": 19.414,
+      "line": 3
+    },
+    {
+      "text": "sáng",
+      "start": 19.435,
+      "end": 19.734,
+      "line": 3
+    },
+    {
+      "text": "đi",
+      "start": 19.76,
+      "end": 19.958,
+      "line": 3
+    },
+    {
+      "text": "qua",
+      "start": 19.976,
+      "end": 20.224,
+      "line": 3
+    },
+    {
+      "text": "lớp",
+      "start": 20.246,
+      "end": 20.495,
+      "line": 3
+    },
+    {
+      "text": "không",
+      "start": 20.516,
+      "end": 20.864,
+      "line": 3
+    },
+    {
+      "text": "khí",
+      "start": 20.895,
+      "end": 21.143,
+      "line": 3
+    },
+    {
+      "text": "dày",
+      "start": 21.165,
+      "end": 21.413,
+      "line": 3
+    },
+    {
+      "text": "hơn",
+      "start": 21.435,
+      "end": 21.883,
+      "line": 3,
+      "brk": "sentence"
+    },
+    {
+      "text": "Ánh",
+      "start": 22.621,
+      "end": 22.853,
+      "line": 4
+    },
+    {
+      "text": "sáng",
+      "start": 22.873,
+      "end": 23.151,
+      "line": 4
+    },
+    {
+      "text": "xanh",
+      "start": 23.175,
+      "end": 23.453,
+      "line": 4
+    },
+    {
+      "text": "bị",
+      "start": 23.477,
+      "end": 23.663,
+      "line": 4
+    },
+    {
+      "text": "tán",
+      "start": 23.679,
+      "end": 23.91,
+      "line": 4
+    },
+    {
+      "text": "xạ",
+      "start": 23.931,
+      "end": 24.116,
+      "line": 4
+    },
+    {
+      "text": "nhiều",
+      "start": 24.132,
+      "end": 24.456,
+      "line": 4
+    },
+    {
+      "text": "lần",
+      "start": 24.484,
+      "end": 24.716,
+      "line": 4
+    },
+    {
+      "text": "theo",
+      "start": 24.736,
+      "end": 25.014,
+      "line": 4
+    },
+    {
+      "text": "nhiều",
+      "start": 25.038,
+      "end": 25.363,
+      "line": 4
+    },
+    {
+      "text": "hướng",
+      "start": 25.391,
+      "end": 25.715,
+      "line": 4
+    },
+    {
+      "text": "trước",
+      "start": 25.743,
+      "end": 26.067,
+      "line": 4
+    },
+    {
+      "text": "khi",
+      "start": 26.096,
+      "end": 26.327,
+      "line": 4
+    },
+    {
+      "text": "tới",
+      "start": 26.347,
+      "end": 26.579,
+      "line": 4
+    },
+    {
+      "text": "mắt",
+      "start": 26.599,
+      "end": 26.831,
+      "line": 4
+    },
+    {
+      "text": "ta",
+      "start": 26.851,
+      "end": 27.221,
+      "line": 4,
+      "brk": "sentence"
+    },
+    {
+      "text": "Bầu",
+      "start": 27.954,
+      "end": 28.202,
+      "line": 5
+    },
+    {
+      "text": "trời",
+      "start": 28.224,
+      "end": 28.523,
+      "line": 5
+    },
+    {
+      "text": "xanh",
+      "start": 28.549,
+      "end": 28.847,
+      "line": 5
+    },
+    {
+      "text": "không",
+      "start": 28.873,
+      "end": 29.221,
+      "line": 5
+    },
+    {
+      "text": "phải",
+      "start": 29.252,
+      "end": 29.55,
+      "line": 5
+    },
+    {
+      "text": "vì",
+      "start": 29.576,
+      "end": 29.775,
+      "line": 5
+    },
+    {
+      "text": "không",
+      "start": 29.792,
+      "end": 30.141,
+      "line": 5
+    },
+    {
+      "text": "khí",
+      "start": 30.171,
+      "end": 30.42,
+      "line": 5
+    },
+    {
+      "text": "có",
+      "start": 30.441,
+      "end": 30.64,
+      "line": 5
+    },
+    {
+      "text": "màu",
+      "start": 30.658,
+      "end": 30.906,
+      "line": 5
+    },
+    {
+      "text": "xanh",
+      "start": 30.928,
+      "end": 31.326,
+      "line": 5,
+      "brk": "clause"
+    },
+    {
+      "text": "mà",
+      "start": 31.361,
+      "end": 31.56,
+      "line": 5
+    },
+    {
+      "text": "vì",
+      "start": 31.577,
+      "end": 31.776,
+      "line": 5
+    },
+    {
+      "text": "ánh",
+      "start": 31.793,
+      "end": 32.042,
+      "line": 5
+    },
+    {
+      "text": "sáng",
+      "start": 32.064,
+      "end": 32.362,
+      "line": 5
+    },
+    {
+      "text": "xanh",
+      "start": 32.388,
+      "end": 32.687,
+      "line": 5
+    },
+    {
+      "text": "tán",
+      "start": 32.713,
+      "end": 32.961,
+      "line": 5
+    },
+    {
+      "text": "xạ",
+      "start": 32.983,
+      "end": 33.182,
+      "line": 5
+    },
+    {
+      "text": "mạnh",
+      "start": 33.199,
+      "end": 33.498,
+      "line": 5
+    },
+    {
+      "text": "hơn",
+      "start": 33.524,
+      "end": 33.972,
+      "line": 5,
+      "brk": "sentence"
+    },
+    {
+      "text": "Gửi",
+      "start": 34.711,
+      "end": 34.966,
+      "line": 6
+    },
+    {
+      "text": "video",
+      "start": 34.988,
+      "end": 35.345,
+      "line": 6
+    },
+    {
+      "text": "này",
+      "start": 35.376,
+      "end": 35.632,
+      "line": 6
+    },
+    {
+      "text": "cho",
+      "start": 35.654,
+      "end": 35.909,
+      "line": 6
+    },
+    {
+      "text": "người",
+      "start": 35.931,
+      "end": 36.289,
+      "line": 6
+    },
+    {
+      "text": "thắc",
+      "start": 36.32,
+      "end": 36.626,
+      "line": 6
+    },
+    {
+      "text": "mắc",
+      "start": 36.653,
+      "end": 36.908,
+      "line": 6
+    },
+    {
+      "text": "vì",
+      "start": 36.93,
+      "end": 37.135,
+      "line": 6
+    },
+    {
+      "text": "sao",
+      "start": 37.152,
+      "end": 37.408,
+      "line": 6
+    },
+    {
+      "text": "bầu",
+      "start": 37.43,
+      "end": 37.685,
+      "line": 6
+    },
+    {
+      "text": "trời",
+      "start": 37.707,
+      "end": 38.014,
+      "line": 6
+    },
+    {
+      "text": "lại",
+      "start": 38.04,
+      "end": 38.296,
+      "line": 6
+    },
+    {
+      "text": "xanh",
+      "start": 38.318,
+      "end": 38.828,
+      "line": 6,
+      "brk": "sentence"
+    }
+  ],
+  "lines": [
+    {
+      "scene": "hook",
+      "index": 0,
+      "text": "Ánh sáng mặt trời trông có vẻ trắng, nhưng thực ra gồm đủ mọi màu cầu vồng.",
+      "start": 0,
+      "end": 5.039
+    },
+    {
+      "scene": "problem",
+      "index": 0,
+      "text": "Ánh sáng xanh truyền theo bước sóng ngắn hơn ánh sáng đỏ.",
+      "start": 5.739,
+      "end": 9.187
+    },
+    {
+      "scene": "layer1",
+      "index": 0,
+      "text": "Các phân tử khí trong không khí tán xạ ánh sáng xanh ra mọi hướng mạnh hơn các màu khác.",
+      "start": 9.887,
+      "end": 15.654
+    },
+    {
+      "scene": "layer2",
+      "index": 0,
+      "text": "Gần đường chân trời, bầu trời nhạt hơn vì ánh sáng đi qua lớp không khí dày hơn.",
+      "start": 16.354,
+      "end": 21.922
+    },
+    {
+      "scene": "hardest",
+      "index": 0,
+      "text": "Ánh sáng xanh bị tán xạ nhiều lần theo nhiều hướng trước khi tới mắt ta.",
+      "start": 22.621,
+      "end": 27.254
+    },
+    {
+      "scene": "payoff",
+      "index": 0,
+      "text": "Bầu trời xanh không phải vì không khí có màu xanh, mà vì ánh sáng xanh tán xạ mạnh hơn.",
+      "start": 27.954,
+      "end": 34.011
+    },
+    {
+      "scene": "share",
+      "index": 0,
+      "text": "Gửi video này cho người thắc mắc vì sao bầu trời lại xanh.",
+      "start": 34.711,
+      "end": 38.873
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 5.039
+    },
+    {
+      "id": "problem",
+      "start": 5.739,
+      "end": 9.187
+    },
+    {
+      "id": "layer1",
+      "start": 9.887,
+      "end": 15.654
+    },
+    {
+      "id": "layer2",
+      "start": 16.354,
+      "end": 21.922
+    },
+    {
+      "id": "hardest",
+      "start": 22.621,
+      "end": 27.254
+    },
+    {
+      "id": "payoff",
+      "start": 27.954,
+      "end": 34.011
+    },
+    {
+      "id": "share",
+      "start": 34.711,
+      "end": 38.873
+    }
+  ]
+}

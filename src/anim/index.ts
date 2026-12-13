@@ -31,13 +31,14 @@ export type Preset = {
 import {graph} from "./graph";
 import {danKoe} from "./dan-koe";
 import {minimalisticGraphics} from "./minimalistic-graphics";
+import {minimalisticStick} from "./minimalistic-stick";
 import {kurzgesagt} from "./kurzgesagt";
 import {mapRoute} from "./map-route";
 import {breakdown} from "./breakdown";
 import {lowPoly} from "./low-poly";
 import {minecraft} from "./minecraft";
 
-export const PRESET_LIST: Preset[] = [graph, danKoe, minimalisticGraphics, kurzgesagt, mapRoute, breakdown, lowPoly, minecraft];
+export const PRESET_LIST: Preset[] = [graph, danKoe, minimalisticGraphics, minimalisticStick, kurzgesagt, mapRoute, breakdown, lowPoly, minecraft];
 
 export const PRESETS: Record<string, Preset> = Object.fromEntries(PRESET_LIST.map((p) => [p.id, p]));
 export const PRESET_IDS = PRESET_LIST.map((p) => p.id);

@@ -7,11 +7,11 @@ description: Orchestrates one narrated vertical short (TikTok, YouTube Shorts, R
 
 **Announce:** "Using sk-pipeline for <id>."
 
-## Route first: short or promo?
+## Route first: short, long or promo?
 
-This skill is for narrated knowledge shorts. If the user wants an **ad, TVC,
+This skill is for narrated knowledge videos (`mode: "short"` default, or `mode: "long"` for 10–20 min videos with chapters and a HUD — see §2 in `docs/soul/01-voice-and-structure.md`). If the user wants an **ad, TVC,
 commercial, product or launch video, teaser, or any landscape (16:9) video**, use
-`sk-promo` instead; it has its own rules (`docs/promo/README.md`). A short can still be
+`sk-promo` instead; it has its own rules (`docs/promo/README.md`). A short or long video can still be
 scaffolded with `--format landscape`, but then say plainly that SOUL's rules were
 written for 9:16 and that components not yet format-aware may misplace content.
 
@@ -34,7 +34,7 @@ Exact commands per step are in `docs/making-a-video.md`.
 | 0 | If `SOUL.md`'s change log has no entries, the rules were never adapted: offer first-run setup | `sk-improve` | `SOUL.md` | change log has entries, or user declined |
 | 1 | Idea: one sentence the viewer can repeat after watching | `sk-brief` | §1 | sentence written in the brief |
 | 2 | Facts: every claim sourced and recorded | `sk-facts` | §9 | `bun run facts` clean |
-| 3 | Flow + visual choice, image licences checked | `sk-brief` | §2, §5, `docs/flows/`, `docs/visuals/` | `bun run new <id> --flow <X>` done |
+| 3 | Flow + visual choice, image licences checked | `sk-brief` | §2, §5, `docs/flows/`, `docs/visuals/` | `bun run new <id> --flow <X> [--mode long]` done |
 | 4 | Brief | `sk-brief` | §2, §5 | `briefs/<id>.md` with fact ids |
 | 5 | Narration | `sk-narration` (polish: `sk-style`) | §1, §3, §3b, §3c | `src/videos/<id>/narration.json` |
 | 6 | TTS | `sk-narration` | §4 | `voice.json` + `public/audio/<id>/voice.mp3`, listened to |
