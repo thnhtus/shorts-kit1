@@ -6,7 +6,7 @@
  *             an existing storyboard unless --force.
  *   --sync    re-pin shots to their lines after the script, the voice or the cut changed:
  *             a moved line carries its shot, a changed line sends its shot back to
- *             "planned", a new line gets a TODO shot. Run it after every tts / cut.
+ *             "planned", a new line gets a planned shot without size/camera/onScreen. Run it after every tts / cut.
  *   (none)    print every shot with its time from voice.json and the problems to fix.
  *
  * Plan it after `bun run tts` (shots follow the real voice), get it approved
@@ -28,15 +28,15 @@ const printShot = (t: Shot & {start: number | null; end: number | null}, where: 
   const s = (x: number | null) => (x === null ? "  ?  " : x.toFixed(1).padStart(5));
   console.log(`${t.id}  ${s(t.start)}–${s(t.end)} s  [${t.status}]  ${t.transition ?? ""}${t.card ? `  card: ${t.card}` : ""}`);
   console.log(`      ${where}`);
-  console.log(`      camera ${t.size ? `[${t.size}${t.angle ? ` ${t.angle}` : ""}] ` : ""}${t.camera}`);
-  console.log(`      screen ${t.onScreen}${t.text ? `  | text: ${t.text}` : ""}${t.sfx ? `  | sfx: ${t.sfx}` : ""}`);
+  console.log(`      camera ${t.size ? `[${t.size}${t.angle ? ` ${t.angle}` : ""}] ` : ""}${t.camera ?? "(not set yet)"}`);
+  console.log(`      screen ${t.onScreen ?? "(not set yet)"}${t.text ? `  | text: ${t.text}` : ""}${t.sfx ? `  | sfx: ${t.sfx}` : ""}`);
 };
 
 // A promo with no voice: shots are pinned to a promo.json scene and a beat (or seconds) inside it (docs/storyboard.md).
 if (isVoiceless(id)) {
   const promo = JSON.parse(readFileSync(join(videoDir(id), "promo.json"), "utf8")) as Promo;
   const sceneIds = promo.scenes.map((s) => s.id);
-  const todoShot = (sid: string, scene: string): Shot => ({id: sid, line: -1, scene, beat: promo.bpm ? 0 : undefined, seconds: promo.bpm ? undefined : 0, size: "TODO", card: undefined, camera: "TODO", onScreen: "TODO", text: null, transition: "cut", sfx: null, status: "planned"});
+  const todoShot = (sid: string, scene: string): Shot => ({id: sid, line: -1, scene, beat: promo.bpm ? 0 : undefined, seconds: promo.bpm ? undefined : 0, card: undefined, text: null, transition: "cut", sfx: null, status: "planned"});
   const clean = (s: Shot): Shot => {
     const {line: _line, ...rest} = s;
     return Object.fromEntries(Object.entries(rest).filter(([, v]) => v !== undefined)) as Shot;
@@ -53,7 +53,7 @@ if (isVoiceless(id)) {
   if (!value) die(`no storyboard yet: bun run storyboard ${id} --init`);
   let sb = value!;
   if (args.includes("--sync")) {
-    // scenes renamed or removed in promo.json leave shots without a scene; new scenes get a TODO shot
+    // scenes renamed or removed in promo.json leave shots without a scene; new scenes get a planned shot (without size/camera/onScreen until filled)
     const lost = sb.shots.filter((s) => !s.scene || !sceneIds.includes(s.scene));
     const taken = new Set(sb.shots.map((s) => s.id));
     let n = 1;
@@ -94,9 +94,6 @@ if (args.includes("--init")) {
       line: l.global,
       lineText: l.display,
       anchor: null,
-      size: "TODO",
-      camera: "TODO",
-      onScreen: "TODO",
       text: null,
       ...(defaultVisual ? {visual: defaultVisual} : {}),
       ...(defaultStyle ? {style: defaultStyle} : {}),

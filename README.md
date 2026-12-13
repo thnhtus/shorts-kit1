@@ -227,6 +227,43 @@ that: on a real take it misheard a phrase as a number and dropped whole words.
 | `bun run check` | import boundaries and type check |
 | `bun run dev gallery` | browse every shared component |
 
+## CLI scripts in depth
+
+Each of these commands has one entry in the table above. This section records
+what they do, their inputs and outputs, their flags, and their constraints.
+
+- `bun run beats <file> [--min-bpm 90] [--max-bpm 160] [--hint <bpm>]` — measures a
+  music track's beat grid for a promo (docs/promo/ rule 4): low-band kick onsets,
+  a phase-free comb search for the period, then a least-squares fit; writes
+  `<file>.beats.json` (bpm, period, offset, grid error at both ends of the track).
+  Put the result in promo.json: `"bpm": <bpm>, "offset": <offset>`.
+- `bun run voice <id> [--force]` — a promo's few spoken lines, one request each
+  (ElevenLabs, ELEVENLABS_API_KEY in .env); writes
+  `public/audio/<id>/<line id>.mp3` and `src/videos/<id>/voice-lines.json`
+  (generated, never edit). Word times come from the service; unchanged lines are
+  not paid for again.
+- `bun run css <id> [--dir <folder>]` — compiles a video's Tailwind CSS
+  (`src/videos/<id>/<folder>/theme.css`, folder `knowns-ui` by default) to
+  `<folder>.css`; `--dir` is for a product's own components copied into another
+  folder. Re-run after adding a class to a scene or a component.
+- `bun run model <name> [--no-preview]` — builds a procedural 3D model with
+  Blender, headless (needs `blender` on PATH); writes
+  `public/models/gen/<name>.glb` (and a preview PNG in `out/blender-preview/`
+  unless `--no-preview`).
+- `bun run geo <id> [--res 10m|50m] [--layers coast,countries,borders,rivers] [--pad 0.25]` (or
+  `bun run geo --vietnam`) — vector map data (Natural Earth, public domain) for
+  the area the shots of `src/videos/<id>/map.json` cover; writes
+  `src/videos/<id>/geo.json` (coastlines, country polygons, land borders and
+  rivers in world units).
+- `bun run satellite <id>` — satellite mosaics for the shots in
+  `src/videos/<id>/map.json` (EOX, CC BY 4.0; attribution required).
+- `bun run capture <id> <url> --name <n>` (`--mobile`, `--full`, `--scale`,
+  `--select`, `--wait`, `--dark`, `--type`, `--hide`, `--list`) — real pixels of
+  a real page (Chrome renders at `scale` × device pixels); with `--select` each
+  CSS selector gets its own cut-out; a manifest
+  (`src/videos/<id>/capture.json`) records url, date and size, so the licence
+  check and the credits line can be written from it.
+
 ## Layout
 
 ```
